@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { font-family: 'DM Sans', system-ui, sans-serif; }
+
+  body {
+    @apply bg-surface-muted text-ink antialiased;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3 { font-family: 'Syne', system-ui, sans-serif; }
+}
+
+@layer components {
+  /* Card */
+  .card {
+    @apply bg-white rounded-xl border border-surface-border shadow-card p-5;
+  }
+
+  /* Primary button */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-600 hover:bg-brand-700 active:bg-brand-700
+           text-white font-semibold rounded-lg px-4 py-2
+           transition-colors duration-150 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Ghost button */
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           bg-transparent hover:bg-surface-subtle
+           text-ink-muted hover:text-ink font-medium rounded-lg px-4 py-2
+           transition-colors duration-150;
+  }
+
+  /* Danger button */
+  .btn-danger {
+    @apply inline-flex items-center justify-center gap-2
+           bg-danger hover:bg-red-600
+           text-white font-semibold rounded-lg px-4 py-2
+           transition-colors duration-150;
+  }
+
+  /* Input */
+  .input {
+    @apply w-full rounded-lg border border-surface-border bg-white
+           px-3 py-2 text-sm text-ink placeholder-ink-subtle
+           focus:outline-none focus:ring-2 focus:ring-brand-500 focus:border-transparent
+           transition duration-150;
+  }
+
+  /* Label */
+  .label {
+    @apply block text-sm font-medium text-ink-muted mb-1;
+  }
+
+  /* Sidebar nav link */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-lg
+           text-sm font-medium text-ink-muted
+           hover:bg-surface-subtle hover:text-ink
+           transition-colors duration-150 cursor-pointer;
+  }
+
+  .nav-link.active {
+    @apply bg-brand-600 text-white hover:bg-brand-700 hover:text-white;
+  }
+
+  /* XP progress bar */
+  .xp-bar {
+    @apply h-2.5 rounded-full overflow-hidden bg-surface-subtle;
+  }
+
+  .xp-bar-fill {
+    @apply h-full rounded-full bg-gradient-to-r from-xp to-brand-500
+           transition-all duration-700 ease-out;
+  }
+
+  /* Badge */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-md text-xs font-semibold;
+  }
+
+  .badge-brand  { @apply bg-brand-100 text-brand-700; }
+  .badge-xp     { @apply bg-purple-100 text-purple-700; }
+  .badge-streak { @apply bg-amber-100 text-amber-700; }
+  .badge-green  { @apply bg-emerald-100 text-emerald-700; }
+
+  /* Stat card */
+  .stat-card {
+    @apply card flex flex-col gap-1;
+  }
+
+  .stat-value {
+    @apply text-2xl font-bold text-ink font-display;
+  }
+
+  .stat-label {
+    @apply text-sm text-ink-muted;
+  }
+}
+
+/* Dark login page */
+.login-page {
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* Skeleton loader */
+@keyframes shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 6px;
+}

@@ -7,7 +7,7 @@ A full-stack, production-ready web application with:
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 fitquest/
@@ -68,88 +68,13 @@ fitquest/
     ├── vite.config.js
     ├── tailwind.config.js
     └── postcss.config.js
-```
 
----
-
-## 🚀 Local Setup
-
-### Prerequisites
-- Node.js ≥ 18
-- PostgreSQL ≥ 14
-- npm ≥ 9
-
----
-
-### 1. Database Setup
-
-```bash
-# Create database
-createdb fitquest
-
-# Or using psql
-psql -U postgres -c "CREATE DATABASE fitquest;"
-
-# Apply schema
-psql -U postgres -d fitquest -f backend/database/schema.sql
-
-# Seed demo data
-psql -U postgres -d fitquest -f backend/database/seed.sql
-```
-
----
-
-### 2. Backend Setup
-
-```bash
-cd backend
-npm install
-
-# Create environment file
-cp .env.example .env
-# Edit .env and set DATABASE_URL, JWT_SECRET, etc.
-
-# Start development server
-npm run dev
-# API runs at http://localhost:5000
-```
-
-**Backend .env:**
-```env
-DATABASE_URL=postgresql://postgres:yourpassword@localhost:5432/fitquest
-JWT_SECRET=your_super_secret_key_here
-JWT_EXPIRES_IN=7d
-PORT=5000
-CORS_ORIGIN=http://localhost:5173
-BCRYPT_ROUNDS=10
-NODE_ENV=development
-```
-
----
-
-### 3. Frontend Setup
-
-```bash
-cd frontend
-npm install
-
-# Start development server
-npm run dev
-# App runs at http://localhost:5173
-```
-
----
-
-## 🔑 Demo Login
+## Demo Login
 
 | Field    | Value                |
 |----------|----------------------|
 | Email    | rohit@example.com    |
 | Password | password123          |
-
----
-
-## 🗄️ Database Schema Overview
 
 ### Tables & Relationships
 
@@ -163,16 +88,6 @@ users ──< workout_logs >── workouts ──< exercises
   ├──< friendships (self-join)
   └──── quick_notes
 ```
-
-### Key Design Decisions
-- **Raw SQL** (pg driver) instead of an ORM for full SQL control and transparency
-- **Connection pooling** via `pg.Pool` for performance
-- **Indexed foreign keys** on all join columns
-- **Normalized** to 3NF — no data duplication
-- **Many-to-many** via junction tables (`user_achievements`, `friendships`)
-- **Audit trail** via `xp_logs` for all XP events
-
----
 
 ## 🔗 API Endpoints
 
@@ -253,42 +168,7 @@ GET    /api/social/friends/pending      - Incoming requests
 PATCH  /api/social/friends/:id/accept   - Accept request
 DELETE /api/social/friends/:id          - Remove friend
 ```
-
----
-
-## 🧪 Example curl Requests
-
-```bash
-# Register
-curl -X POST http://localhost:5000/api/auth/register \
-  -H "Content-Type: application/json" \
-  -d '{"username":"testuser","email":"test@test.com","password":"test123"}'
-
-# Login
-curl -X POST http://localhost:5000/api/auth/login \
-  -H "Content-Type: application/json" \
-  -d '{"email":"rohit@example.com","password":"password123"}'
-
-# Get dashboard (replace TOKEN)
-curl http://localhost:5000/api/analytics/dashboard \
-  -H "Authorization: Bearer TOKEN"
-
-# Log a workout
-curl -X POST http://localhost:5000/api/workouts/logs \
-  -H "Authorization: Bearer TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"workout_id":1,"duration_min":45,"calories_burned":300,"notes":"Great session!"}'
-
-# Log a meal
-curl -X POST http://localhost:5000/api/meals \
-  -H "Authorization: Bearer TOKEN" \
-  -H "Content-Type: application/json" \
-  -d '{"name":"Protein Shake","meal_type":"snack","calories":180,"protein_g":30}'
-```
-
----
-
-## 🎮 Gamification Logic
+## Gamification Logic
 
 - **XP per workout**: configured per workout template (default 50 XP)
 - **XP per meal logged**: 10 XP
@@ -299,33 +179,4 @@ curl -X POST http://localhost:5000/api/meals \
 
 ---
 
-## 🏗️ Architecture
 
-```
-React (Vite)
-    │  Axios + JWT interceptors
-    ▼
-Express REST API  ──→  JWT middleware  ──→  Controllers
-    │                                           │
-    │                                     PostgreSQL (pg pool)
-    │                                     Raw SQL queries
-    ▼
-Response JSON  ──→  React state  ──→  UI update
-```
-
----
-
-## 🚀 Production Deployment
-
-### Backend (Railway / Render / Heroku)
-1. Set `DATABASE_URL`, `JWT_SECRET`, `NODE_ENV=production`, `CORS_ORIGIN`
-2. `npm start`
-
-### Frontend (Vercel / Netlify)
-1. Set `VITE_API_URL` if not using Vite proxy
-2. Update `api.js` baseURL for production API
-3. `npm run build` → deploy `dist/`
-
-### Database
-- Use Railway PostgreSQL, Supabase, or Neon for managed Postgres
-- Run schema.sql then seed.sql on the hosted database
